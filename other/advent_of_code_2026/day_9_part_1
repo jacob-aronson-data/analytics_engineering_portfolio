@@ -1,0 +1,209 @@
+# Part 1:
+# Load in line separated data
+input_array = []
+with open("day_9.txt") as f:
+    for line in f:
+        sub_array = []
+        for character in line:
+            if character in [".", "F", "#", "7", "L", "J", "-", "|"]:
+                sub_array.append(character)
+        input_array.append(sub_array)
+
+
+rows = len(input_array)
+cols = len(input_array[0])
+
+def two_connection_fill_in(rows, cols, input_array):
+    for iter in range(50):
+        for i in range(rows):
+            for j in range(cols):
+                if input_array[i][j] == ".":
+                    # print("Checking (" + str(i) + ", " + str(j) + "), which is currently " + str(input_array[i][j]))
+                
+                ### Assign values to coordinates ###
+
+                    center = input_array[i][j]
+                    if j < cols - 1:
+                        right = input_array[i][j+1]
+                    else:
+                        right = "#"
+                    if j > 0:
+                        left = input_array[i][j-1]
+                    else:
+                        left = "#"
+                    if i < rows - 1:
+                        bottom = input_array[i+1][j]
+                    else:
+                        bottom = "#"
+                    if i > 0:
+                        top = input_array[i-1][j]
+                    else:
+                        top = "#"
+
+                ### Check for combinations that would ensure the center value ###
+                    
+                    # print("Top = ", str(top))
+                    # print("Right = ", str(right))
+                    # print("Bottom = ", str(bottom))
+                    # print("Left = ", str(left))
+
+                    if top == "#" and left == "#":
+                        input_array[i][j] = "F"
+                    elif top == "#" and right == "#":
+                        input_array[i][j] = "7"
+                    elif top == "#" and bottom == "#":
+                        input_array[i][j] = "-"
+                    elif left == "#" and right == "#":
+                        input_array[i][j] = "|"
+                    elif bottom == "#" and left == "#":
+                        input_array[i][j] = "L"
+                    elif bottom == "#" and right == "#":
+                        input_array[i][j] = "J"
+
+                    ### If two connections already exist ## 
+
+                    elif top in "F7|" and left in "FL-":
+                        input_array[i][j] = "J"
+                    elif top in "F7|" and right in "7J-":
+                        input_array[i][j] = "L"
+                    elif bottom in "LJ|" and left in "FL-":
+                        input_array[i][j] = "7"
+                    elif bottom in "LJ|" and right in "7J-":
+                        input_array[i][j] = "F"
+                    elif top in "F7|" and bottom in "LJ|":
+                        input_array[i][j] = "|"
+                    elif left in "FL-" and right in "7J-":
+                        input_array[i][j] = "-"
+
+                    ### If two connections are already incompatible
+                    elif top not in "F7|." and left not in "FL-.":
+                        input_array[i][j] = "F"
+                    elif top not in "F7|." and right not in "7J-.":
+                        input_array[i][j] = "7"
+                    elif bottom not in "LJ|." and left not in "FL-.":
+                        input_array[i][j] = "L"
+                    elif bottom not in "LJ|." and right not in "7J-.":
+                        input_array[i][j] = "J"
+                    elif top not in "F7|." and bottom not in "LJ|.":
+                        input_array[i][j] = "-"
+                    elif left not in "FL-." and right not in "7J-.":
+                        input_array[i][j] = "|"
+
+                    # print("After analysis, this coordinate ends up as " + str(input_array[i][j]))
+                    # input("Press Enter to Continue")
+        print("Iteration " + str(iter))
+    return input_array
+
+def fully_connected_fill_in(rows, cols, input_array):
+    for iter in range(50):
+        for i in range(rows):
+            for j in range(cols):
+                if input_array[i][j] == ".":
+                    # print("Checking (" + str(i) + ", " + str(j) + "), which is currently " + str(input_array[i][j]))
+                
+                ### Assign values to coordinates ###
+
+                    center = input_array[i][j]
+                    if j < cols - 1:
+                        right = input_array[i][j+1]
+                    else:
+                        right = "#"
+                    if j > 0:
+                        left = input_array[i][j-1]
+                    else:
+                        left = "#"
+                    if i < rows - 1:
+                        bottom = input_array[i+1][j]
+                    else:
+                        bottom = "#"
+                    if i > 0:
+                        top = input_array[i-1][j]
+                    else:
+                        top = "#"
+
+                ### Check for combinations that would ensure the center value ###
+                    
+                    # print("Top = ", str(top))
+                    # print("Right = ", str(right))
+                    # print("Bottom = ", str(bottom))
+                    # print("Left = ", str(left))
+
+                    if top == "#" and left == "#":
+                        input_array[i][j] = "F"
+                    elif top == "#" and right == "#":
+                        input_array[i][j] = "7"
+                    elif top == "#" and bottom == "#":
+                        input_array[i][j] = "-"
+                    elif left == "#" and right == "#":
+                        input_array[i][j] = "|"
+                    elif bottom == "#" and left == "#":
+                        input_array[i][j] = "L"
+                    elif bottom == "#" and right == "#":
+                        input_array[i][j] = "J"
+
+                    ### If two connections already exist ## 
+
+                    elif top in "F7|" and left in "FL-":
+                        input_array[i][j] = "J"
+                    elif top in "F7|" and right in "7J-":
+                        input_array[i][j] = "L"
+                    elif bottom in "LJ|" and left in "FL-":
+                        input_array[i][j] = "7"
+                    elif bottom in "LJ|" and right in "7J-":
+                        input_array[i][j] = "F"
+                    elif top in "F7|" and bottom in "LJ|":
+                        input_array[i][j] = "|"
+                    elif left in "FL-" and right in "7J-":
+                        input_array[i][j] = "-"
+
+                    ### If two connections are already incompatible
+                    elif top not in "F7|." and left not in "FL-.":
+                        input_array[i][j] = "F"
+                    elif top not in "F7|." and right not in "7J-.":
+                        input_array[i][j] = "7"
+                    elif bottom not in "LJ|." and left not in "FL-.":
+                        input_array[i][j] = "L"
+                    elif bottom not in "LJ|." and right not in "7J-.":
+                        input_array[i][j] = "J"
+                    elif top not in "F7|." and bottom not in "LJ|.":
+                        input_array[i][j] = "-"
+                    elif left not in "FL-." and right not in "7J-.":
+                        input_array[i][j] = "|"
+
+                    # print("After analysis, this coordinate ends up as " + str(input_array[i][j]))
+                    # input("Press Enter to Continue")
+        print("Iteration " + str(iter))
+    return input_array
+
+
+for line in input_array:
+    master_string = ""
+    for char in line:
+        master_string += char
+    print(master_string)
+
+def ms(instr):
+    val = 0
+    if instr == "|":
+        val = 2
+    elif instr == "-":
+        val = 3
+    elif instr == "F":
+        val = 5
+    elif instr == "7":
+        val = 7
+    elif instr == "L":
+        val = 11
+    elif instr == "J":
+        val = 13
+    return val
+
+total_ms_to_print = 0
+
+final_array = two_connection_fill_in(rows, cols, input_array)
+
+for i in range(rows):
+    for j in range(cols):
+        total_ms_to_print += (1 + i + 1000 * j) * ms(final_array[i][j])
+
+print(total_ms_to_print)
